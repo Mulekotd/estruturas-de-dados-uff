@@ -3,7 +3,7 @@
 TARVB *TARVB_Cria(int t) {
   TARVB* novo = (TARVB*) malloc(sizeof(TARVB));
   novo->nchaves = 0;
-  novo->chave = (int*) malloc(sizeof(int*) * ((t * 2) - 1));
+  novo->chave = (int*) malloc(sizeof(int) * ((t * 2) - 1));
   novo->folha = 1;
   novo->filho = (TARVB**) malloc(sizeof(TARVB*) * (t * 2));
 

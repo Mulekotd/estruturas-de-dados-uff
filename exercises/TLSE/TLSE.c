@@ -6,11 +6,18 @@ TLSE* TLSE_inicializa(void) {
 
 TLSE* TLSE_insere(TLSE *l, int elem) {
   TLSE* novo = (TLSE *) malloc(sizeof(TLSE));
-
+  if (!novo) return NULL;
   novo->prox = l;
   novo->info = elem;
-
   return novo;
+}
+
+void TLSE_insere_inicio(TLSE **l, int valor) {
+    TLSE *novo = (TLSE*) malloc(sizeof(TLSE));
+    if (!novo) return; // falha na alocação de memória
+    novo->info = valor;
+    novo->prox = *l;
+    *l = novo;
 }
 
 void TLSE_insere_void(TLSE **l, int elem) {
@@ -111,4 +118,16 @@ TLSE* TLSE_busca_rec(TLSE *l, int elem) {
     return l;
 
   return TLSE_busca_rec(l->prox, elem);
+}
+
+int TLSE_tamanho(TLSE *l) {
+  int contador = 0;
+  TLSE *p = l;
+
+  while (p) {
+    contador++;
+    p = p->prox;
+  }
+
+  return contador;
 }

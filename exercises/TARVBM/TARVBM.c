@@ -1,11 +1,11 @@
 #include "TARVBM.h"
 
 TARVBM *TARVBM_cria(int t) {
-  TARVBM *novo = (TARVBM *)malloc(sizeof(TARVBM));
+  TARVBM *novo = (TARVBM *) malloc(sizeof(TARVBM));
   novo->nchaves = 0;
-  novo->chave = (int *)malloc(sizeof(int) * ((t * 2) - 1));
+  novo->chave = (int *) malloc(sizeof(int) * ((t * 2) - 1));
   novo->folha = 1;
-  novo->filho = (TARVBM **)malloc(sizeof(TARVBM *) * t * 2);
+  novo->filho = (TARVBM **) malloc(sizeof(TARVBM *) * t * 2);
   novo->prox = NULL;
 
   for (int i = 0; i < (t * 2); i++)
@@ -38,7 +38,7 @@ TARVBM *TARVBM_busca(TARVBM *a, int mat) {
 
   while ((i < a->nchaves) && (mat > a->chave[i])) i++;
 
-  if ((i < a->nchaves) && (a->folha) && (mat == a->chave[i]))
+  if ((i < a->nchaves) && a->folha && (mat == a->chave[i]))
     return a;
 
   if (a->folha)
